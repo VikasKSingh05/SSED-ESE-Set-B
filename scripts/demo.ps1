@@ -1,4 +1,5 @@
 param([string]$Context='food-lab')
+$options=@{}; if($env:OS -eq 'Windows_NT'){$options.WindowStyle='Hidden'}
 $ErrorActionPreference='Stop'
 if ($Context -notin 'food-lab','kind-food-set-b') {throw 'Local lab profiles only'}
 function Invoke-Lab {
@@ -25,7 +26,7 @@ Read-PanelApi 'v1/provisioning/alert-rules/food-p95' | Select-Object title,condi
 try {
   Invoke-Lab set env deploy/backend DEMO_SLOW=true
   Invoke-Lab rollout status deploy/backend --timeout=240s
-  $forward=Start-Process kubectl -WindowStyle Hidden -PassThru -ArgumentList "--context $Context -n food-ordering port-forward svc/backend 18082:8080"
+  $forward=Start-Process kubectl @options -PassThru -ArgumentList "--context $Context -n food-ordering port-forward svc/backend 18082:8080"
   Start-Sleep 4
   $menu='http://127.0.0.1:8081/api/menu'
   foreach ($phase in 'baseline','delay','recovery'){
