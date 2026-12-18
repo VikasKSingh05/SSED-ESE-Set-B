@@ -13,7 +13,7 @@ function Confirm-Order {
   Invoke-DatabaseCluster get pod -l app=mysql
   Invoke-DatabaseCluster get pvc mysql-data
   $row="SELECT order_id,items FROM orders WHERE order_id='$id';" |
-    kubectl --context $Context -n food-ordering exec -i deploy/mysql -- sh -c 'MYSQL_PWD=$MYSQL_PASSWORD mysql -u$MYSQL_USER $MYSQL_DATABASE -N'
+    kubectl --context $Context -n food-ordering exec -i deploy/mysql -- sh -c 'MYSQL_PWD=$MYSQL_PASSWORD mysql -h127.0.0.1 -u$MYSQL_USER $MYSQL_DATABASE -N'
   if ($LASTEXITCODE -or $row -notmatch $id) {throw "Missing $id"}
   $row
 }

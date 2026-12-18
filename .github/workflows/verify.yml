@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Create disposable Kubernetes cluster
         run: |
           mkdir -p results
@@ -36,11 +36,15 @@ jobs:
         shell: pwsh
         run: |
           ./scripts/demo.ps1 -Context kind-food-set-b | Tee-Object results/alert.txt
+          $history=Get-Content results/alert.txt -Raw
+          if ($history -notmatch '(?s)state=pending health=ok.*state=firing health=ok.*recovery.*state=inactive health=ok') {
+            throw 'Missing alert transition or recovery'
+          }
       - if: failure()
         run: |
           kubectl -n food-ordering get pods,pvc,svc
           kubectl -n food-ordering get events --sort-by=.metadata.creationTimestamp | tail -25
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: results
