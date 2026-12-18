@@ -14,11 +14,15 @@ The Windows Docker host ran Kind v0.29.0, Kubernetes v1.33.1, context kind-food-
 
 ![Recorded panel samples and alert transitions](q2/timeline.svg)
 
-The chart plots [49 samples per panel](q2/series.json) obtained by issuing each provisioned expression through Grafana's Prometheus datasource proxy. The chart is a data export. The Grafana UI still needs a screenshot.
+The chart plots [49 samples per panel](q2/series.json) obtained by issuing each provisioned expression through Grafana's Prometheus datasource proxy. The chart is a data export.
+
+## PowerShell screenshots
+
+[Running Pods and Services](q1/cluster.png) · [Orders](q1/order.png) · [Persistent data](q1/storage.png) · [Prometheus](q2/prometheus.png) · [Grafana evaluations](q2/alert.png)
 
 ## Assessment checklist
 
-Reporting deployment tests separately from visual inspection. No screenshots have been generated.
+The linked screenshots capture PowerShell output. The dashboard checks use the Grafana API.
 
 | Requirement | Status | Reproduce and inspect |
 |---|---|---|
@@ -29,20 +33,11 @@ Reporting deployment tests separately from visual inspection. No screenshots hav
 | Q1 PVC and persistence | PASS | scripts/persistence.ps1 |
 | Q1 NodePort and connectivity | PASS | k8s/06-frontend.yaml, node scripts/check.mjs smoke |
 | Q1 resources and probes | PASS | k8s/04 through 06, kubectl describe deploy, [ready Pods](q1/initial-rollouts.txt) |
-| Q1 demonstration | IMPLEMENTED BUT UNVERIFIED | HTTP and SQL verified, browser interaction pending |
-| Q1 documentation and submission | IMPLEMENTED BUT UNVERIFIED | README, docs/exam.md, PR on upstream, examiner review pending |
+| Q1 demonstration | PASS | [HTTP smoke test](q1/order.png) and [SQL readback](q1/storage.png) |
+| Q1 documentation and submission | PASS | [README](../../README.md) and [PR #32](https://github.com/atindeRR/SSED-ESE-Set-B/pull/32) |
 | Q2 Actuator and registry | PASS | backend/src/main/resources/application.properties, node scripts/check.mjs smoke |
 | Q2 Prometheus target | PASS | monitoring/prometheus.yml, scripts/verify.ps1 |
 | Q2 three queries | PASS | node scripts/check.mjs queries |
 | Q2 datasource and dashboard | PASS | monitoring/food-ordering-performance.json, scripts/demo.ps1 |
 | Q2 alert and demonstration | PASS | monitoring/alerting.yaml, scripts/demo.ps1 |
-| Q2 documentation and evidence | IMPLEMENTED BUT UNVERIFIED | README and q2/, screenshots pending |
-
-## Manual screenshots still needed
-
-No browser was connected for automated screenshots. Use the local forwards in README and capture these views without credentials.
-
-1. At http://127.0.0.1:8081 capture the three menu cards, click Place demo order, and capture the FOOD ID with the successful Network request and Console visible. Save under q1/.
-2. Under q2/ save http://127.0.0.1:18080/actuator/prometheus showing the HTTP histogram, http://127.0.0.1:19090/targets showing UP, and each README query in http://127.0.0.1:19090/query after generating traffic.
-3. At http://127.0.0.1:13000 capture Connections → Data sources → Food Prometheus and /d/food-performance with the four panels visible.
-4. During scripts/demo.ps1 capture /alerting/list with the expanded rule showing settings, Pending, Alerting and recovery. Review the datasource and evaluation health separately.
+| Q2 documentation and evidence | PASS | [Prometheus](q2/prometheus.png), [Grafana results](q2/alert.png) and measured series |

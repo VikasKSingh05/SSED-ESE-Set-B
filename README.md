@@ -2,7 +2,7 @@
 
 **SSED AI316B • End Semester Examination • Set B**
 
-Vikas Kumar Singh · University roll number **202401100400210**
+Vikas Kumar Singh · University roll number **202401100400210** · Section **AIML-C**
 
 [Fork](https://github.com/VikasKSingh05/SSED-ESE-Set-B) · [Original paper](docs/exam.md) · [Checklist and evidence](docs/evidence/README.md)
 
@@ -19,6 +19,10 @@ flowchart TD
   G[Grafana 3000] --> P
   R[Grafana alert evaluation every 30s] --> G
 ```
+
+## Submission links
+
+[Pull request #32](https://github.com/atindeRR/SSED-ESE-Set-B/pull/32) · [Passed integration test](https://github.com/VikasKSingh05/SSED-ESE-Set-B/actions/runs/50260685140) · [Final report](https://github.com/VikasKSingh05/SSED-ESE-Set-B/blob/feat/set-b-kubernetes-monitoring/output/pdf/AI316B-Set-B-Vikas-Kumar-Singh.pdf)
 
 ## Build and publish
 
@@ -149,7 +153,7 @@ The script checks Grafana via its API, sets DEMO_SLOW=true, starts a dedicated b
 
 ## Verification and submission
 
-The [evidence index](docs/evidence/README.md) maps each rubric item to the local results, outstanding manual screenshots and reproducible commands. During the controlled test, Grafana reported Pending at 08:46 UTC, Firing at 08:48 and Normal at 08:55. The dashed line below marks one second.
+The [evidence index](docs/evidence/README.md) maps each rubric item to the local results, PowerShell screenshots and reproducible commands. During the controlled test, Grafana reported Pending at 08:46 UTC, Firing at 08:48 and Normal at 08:55. The dashed line below marks one second.
 
 ![Measured API performance during the controlled test](docs/evidence/q2/timeline.svg)
 
