@@ -11,3 +11,4 @@ dist/
 secret.yaml
 .idea/
 .vscode/
+/output/*-source.zip
