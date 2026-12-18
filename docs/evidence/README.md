@@ -29,6 +29,12 @@ In a fresh Chrome session the Angular menu loaded and the first order button ret
 
 The Prometheus screenshots show a later run than queries.txt. The Grafana dashboard uses the original controlled test window. History displays IST, five hours and thirty minutes ahead of UTC. The separate NoData history corresponds to backend replacement.
 
+## Final recovery check
+
+A separate [MySQL rollout](q1/restart-check.txt) on 18 December 2026 retained the browser order and the same PVC. A request made with no ready MySQL endpoint returned HTTP 503 at 15:09:58 IST. The next order succeeded at 15:10:08 IST. All five Pods were ready.
+
+The [Prometheus readback](q2/restart-metrics.txt) recorded one HTTP 503 for POST /api/orders. The first observed sample of this counter already included the error. The rate across subsequent unchanged samples was 0/s. The earlier baseline screenshots predate this test.
+
 ## PowerShell screenshots
 
 [Running Pods and Services](q1/cluster.png) · [Orders](q1/order.png) · [Persistent data](q1/storage.png) · [Prometheus](q2/prometheus.png) · [Grafana evaluations](q2/alert.png)
