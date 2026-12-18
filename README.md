@@ -24,6 +24,12 @@ flowchart TD
 
 [Pull request #32](https://github.com/atindeRR/SSED-ESE-Set-B/pull/32) · [Passed integration test](https://github.com/VikasKSingh05/SSED-ESE-Set-B/actions/runs/50260685140) · [Final report](https://github.com/VikasKSingh05/SSED-ESE-Set-B/blob/feat/set-b-kubernetes-monitoring/output/pdf/AI316B-Set-B-Vikas-Kumar-Singh.pdf)
 
+## Browser evidence
+
+[Menu](docs/evidence/q1/menu.png) · [Order confirmation](docs/evidence/q1/confirmed.png) · [Prometheus target](docs/evidence/q2/targets.png) · [Alert history](docs/evidence/q2/history.png)
+
+![Grafana dashboard during the controlled test](docs/evidence/q2/dashboard.png)
+
 ## Build and publish
 
 Use PowerShell from the repository root, Docker with Linux containers, Git, kubectl with Kustomize, Node 22 for the scripts, and Kind or Minikube. Allow about 4 GiB for Kubernetes and free space for images. No Helm, external database or cloud service is needed. The Docker builds provide npm, Maven 3.9.9 and Java 17. The starter includes no unit tests. The backend package step runs the Maven test lifecycle.
@@ -153,7 +159,7 @@ The script checks Grafana via its API, sets DEMO_SLOW=true, starts a dedicated b
 
 ## Verification and submission
 
-The [evidence index](docs/evidence/README.md) maps each rubric item to the local results, PowerShell screenshots and reproducible commands. During the controlled test, Grafana reported Pending at 08:46 UTC, Firing at 08:48 and Normal at 08:55. The dashed line below marks one second.
+The [evidence index](docs/evidence/README.md) maps each rubric item to the local results, browser and PowerShell screenshots and reproducible commands. During the controlled test, Grafana reported Pending at 08:46 UTC, Firing at 08:48 and Normal at 08:55. The dashed line below marks one second.
 
 ![Measured API performance during the controlled test](docs/evidence/q2/timeline.svg)
 

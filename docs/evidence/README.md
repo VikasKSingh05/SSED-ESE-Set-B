@@ -16,13 +16,26 @@ The Windows Docker host ran Kind v0.29.0, Kubernetes v1.33.1, context kind-food-
 
 The chart plots [49 samples per panel](q2/series.json) obtained by issuing each provisioned expression through Grafana's Prometheus datasource proxy. The chart is a data export.
 
+## Browser verification
+
+In a fresh Chrome session the Angular menu loaded and the first order button returned a confirmation. GET /api/menu and POST /api/orders returned HTTP 200. No JavaScript exceptions or console errors were recorded. The [MySQL readback](q1/browser-order.txt) matches the identifier shown in the confirmation.
+
+| Test | Browser captures |
+|---|---|
+| Campus Eats | [Menu](q1/menu.png) · [Confirmed order](q1/confirmed.png) |
+| HTTP telemetry | [Menu histogram](q2/actuator.png) · [Target UP](q2/targets.png) |
+| Prometheus | [Request rate](q2/query0.png) · [P95](q2/query1.png) · [5xx](q2/query2.png) |
+| Grafana | [Four panels](q2/dashboard.png) · [Rule](q2/rule.png) · [State history](q2/history.png) |
+
+The Prometheus screenshots show a later run than queries.txt. The Grafana dashboard uses the original controlled test window. History displays IST, five hours and thirty minutes ahead of UTC. The separate NoData history corresponds to backend replacement.
+
 ## PowerShell screenshots
 
 [Running Pods and Services](q1/cluster.png) · [Orders](q1/order.png) · [Persistent data](q1/storage.png) · [Prometheus](q2/prometheus.png) · [Grafana evaluations](q2/alert.png)
 
 ## Assessment checklist
 
-The linked screenshots capture PowerShell output. The dashboard checks use the Grafana API.
+The checks combine browser captures, PowerShell output, SQL and Grafana API results.
 
 | Requirement | Status | Reproduce and inspect |
 |---|---|---|
