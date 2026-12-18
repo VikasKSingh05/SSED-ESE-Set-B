@@ -21,7 +21,7 @@ jobs:
         run: |
           ./scripts/deploy.ps1 -Context kind-food-set-b
           ./scripts/verify.ps1 -Context kind-food-set-b | Tee-Object results/cluster.txt
-      - name: Test application and persistence
+      - name: Test application, persistence, metrics and alert transitions
         shell: pwsh
         run: |
           ./scripts/forward.ps1 -Context kind-food-set-b
@@ -32,9 +32,7 @@ jobs:
           node scripts/check.mjs traffic http://127.0.0.1:8081 60
           node scripts/check.mjs queries | Tee-Object results/queries.txt
           if ($LASTEXITCODE) {throw "Queries failed"}
-      - name: Observe Grafana and slow traffic
-        shell: pwsh
-        run: |
+          # Keep the processes forwarding traffic alive in the same PowerShell session.
           ./scripts/demo.ps1 -Context kind-food-set-b | Tee-Object results/alert.txt
           $history=Get-Content results/alert.txt -Raw
           if ($history -notmatch '(?s)state=pending health=ok.*state=firing health=ok.*recovery.*state=inactive health=ok') {
@@ -44,6 +42,7 @@ jobs:
         run: |
           kubectl -n food-ordering get pods,pvc,svc
           kubectl -n food-ordering get events --sort-by=.metadata.creationTimestamp | tail -25
+          kubectl -n food-ordering logs deploy/grafana --tail=100 | grep -E 'provisioning|level=error' || true
       - uses: actions/upload-artifact@v6
         if: always()
         with:
