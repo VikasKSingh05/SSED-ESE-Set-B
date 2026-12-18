@@ -36,4 +36,4 @@ Invoke-Cluster apply -k monitoring
 foreach ($app in 'prometheus','grafana') {
   Invoke-Cluster rollout status "deployment/$app" --timeout=420s
 }
-Invoke-Cluster get pods,svc,pvc,endpointslices
+Invoke-Cluster get 'pods,svc,pvc,endpointslices'
